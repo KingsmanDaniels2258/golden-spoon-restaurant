@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Golden Spoon Restaurant — a premium Ghanaian restaurant website concept by Kingsman Digital Solutions.">
+  <title>The Golden Spoon Restaurant | Taste the Golden Difference</title>
+  <style>
+    :root{--gold:#d6ad55;--gold2:#f2d58b;--ink:#11100e;--panel:#1b1915;--cream:#f7f1e5;--muted:#b9b1a2}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Georgia,'Times New Roman',serif;background:var(--ink);color:var(--cream);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(17,16,14,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(214,173,85,.2)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.1rem;font-weight:bold;letter-spacing:2px;color:var(--gold2);white-space:nowrap}
+    .brand span{display:block;font:10px Arial,sans-serif;letter-spacing:4px;color:var(--muted);text-align:center}
+    nav{display:flex;gap:24px;align-items:center;font:13px Arial,sans-serif;color:#eee}
+    nav a:hover{color:var(--gold2)}
+    .nav-cta,.btn{display:inline-block;background:var(--gold);color:#17130b;padding:12px 20px;border-radius:2px;font: bold 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+    .hero{min-height:640px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.48)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(214,173,85,.35);pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:760px;padding:80px 20px}
+    .eyebrow{font:12px Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--gold2);margin-bottom:18px}
+    h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;font-weight:normal;margin-bottom:22px}
+    h1 em{color:var(--gold2);font-style:normal}
+    .hero p{max-width:570px;margin:0 auto 30px;color:#e2ddd3;font-size:1.08rem}
+    .section{padding:92px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 42px}
+    .kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:normal;line-height:1.15;margin-bottom:14px}
+    .section-head p,.muted{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .about-photo{min-height:420px;background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85') center/cover;border:1px solid rgba(214,173,85,.45)}
+    .about-copy p{color:var(--muted);margin:16px 0 24px}
+    .menu-section{background:#15130f}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .menu-item{display:flex;justify-content:space-between;gap:20px;padding:22px;background:var(--panel);border:1px solid rgba(214,173,85,.15)}
+    .menu-item h3{font-size:1.12rem;font-weight:normal;color:var(--cream);margin-bottom:4px}
+    .menu-item p{font:13px Arial,sans-serif;color:var(--muted)}
+    .price{color:var(--gold2);white-space:nowrap;font-weight:bold}
+    .note{text-align:center;color:var(--muted);font:12px Arial,sans-serif;margin-top:22px}
+    .gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+    .gallery .tall{grid-row:span 2}
+    .gallery div{overflow:hidden;border:1px solid rgba(214,173,85,.22)}
+    .visit{background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.84)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=85') center/cover;text-align:center}
+    .visit p{color:#d3ccbf;max-width:600px;margin:0 auto 28px}
+    .visit-details{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:28px 0}
+    .visit-details strong{display:block;color:var(--gold2);font-weight:normal;font-size:1.15rem}
+    footer{padding:28px 0;border-top:1px solid rgba(214,173,85,.2);font:12px Arial,sans-serif;color:var(--muted);text-align:center}
+    footer strong{color:var(--gold2);font-weight:normal}
+    .demo{font:11px Arial,sans-serif;color:#a69d8d;text-align:center;padding:12px;background:#0c0b09;border-top:1px solid #29251d}
+    @media(max-width:760px){
+      .nav{padding:14px 0;align-items:flex-start;flex-direction:column}
+      nav{width:100%;gap:15px;overflow-x:auto;padding-bottom:4px}
+      .nav-cta{display:none}
+      .hero{min-height:570px}
+      .about-grid{grid-template-columns:1fr;gap:28px}
+      .about-photo{min-height:300px}
+      .menu-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+      .gallery .tall{grid-row:auto}
+      .gallery div:first-child{grid-column:span 2}
+      .section{padding:70px 0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">THE GOLDEN SPOON<span>RESTAURANT</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Contact</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/233256794573?text=Hello%20Golden%20Spoon%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Make an enquiry</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">A taste of something special</div>
+        <h1>Where every meal<br>feels <em>golden.</em></h1>
+        <p>Discover a delicious celebration of Ghanaian favourites and comforting classics, served with warmth and a touch of elegance.</p>
+        <a class="btn" href="#menu">Explore our menu</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-photo" role="img" aria-label="Elegant restaurant dining space"></div>
+        <div class="about-copy">
+          <div class="kicker">Our story</div>
+          <h2>Good food. Warm moments. Golden memories.</h2>
+          <p>The Golden Spoon is a restaurant website concept built around one simple idea: great meals bring people together. Our sample menu celebrates familiar Ghanaian flavours alongside much-loved everyday dishes.</p>
+          <p>Whether you're sharing a meal with family or catching up with friends, make every moment a little more special.</p>
+          <a class="btn" href="#visit">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Made to satisfy</div>
+          <h2>A little taste of our menu</h2>
+          <p>Explore a selection of favourites prepared to bring comfort, flavour and joy to the table.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item"><div><h3>Golden Jollof Rice</h3><p>Party-style jollof served with grilled chicken and fresh salad.</p></div><div class="price">GH₵ 65</div></article>
+          <article class="menu-item"><div><h3>Waakye Special</h3><p>Waakye with spaghetti, gari, egg and your choice of protein.</p></div><div class="price">GH₵ 55</div></article>
+          <article class="menu-item"><div><h3>Banku & Grilled Tilapia</h3><p>Traditional banku with grilled tilapia and pepper sauce.</p></div><div class="price">GH₵ 95</div></article>
+          <article class="menu-item"><div><h3>Golden Fried Rice</h3><p>Seasoned fried rice served with chicken and vegetables.</p></div><div class="price">GH₵ 65</div></article>
+          <article class="menu-item"><div><h3> kelewele Bites</h3><p>Spiced ripe plantain bites, perfect for sharing.</p></div><div class="price">GH₵ 30</div></article>
+          <article class="menu-item"><div><h3>Grilled Chicken</h3><p>Juicy grilled chicken with a side of your choice.</p></div><div class="price">GH₵ 50</div></article>
+        </div>
+        <p class="note">Demo menu and sample prices for portfolio presentation only. Actual menu and prices may vary.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">A feast for the eyes</div>
+          <h2>From our table to yours</h2>
+          <p>A glimpse of the dining atmosphere and delicious moments we celebrate.</p>
+        </div>
+        <div class="gallery">
+          <div class="tall"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Delicious grilled food"></div>
+          <div><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85" alt="Freshly prepared meal"></div>
+          <div><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=85" alt="Fresh colourful food"></div>
+          <div><img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=85" alt="Restaurant dish"></div>
+          <div><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="Grilled food platter"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <div class="wrap">
+        <div class="kicker">We'd love to hear from you</div>
+        <h2>Let's make your next meal golden.</h2>
+        <p>Have a question about the menu or want to make an enquiry? Send us a WhatsApp message and let's talk.</p>
+        <div class="visit-details">
+          <div><strong>Location</strong><span>Kasoa, Ghana · Demo concept</span></div>
+          <div><strong>Contact</strong><span>WhatsApp enquiries</span></div>
+        </div>
+        <a class="btn" href="https://wa.me/233256794573?text=Hello%20Golden%20Spoon%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> <strong>The Golden Spoon Restaurant</strong>. Website concept by Kingsman Digital Solutions.</div>
+  </footer>
+  <div class="demo">PORTFOLIO DEMONSTRATION · FICTIONAL RESTAURANT · SAMPLE MENU AND PRICES</div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
